@@ -1,0 +1,78 @@
+/* RESET */
+* { margin:0; padding:0; box-sizing:border-box; font-family:"Orbitron","Segoe UI",Arial,sans-serif; }
+
+/* BODY */
+body { background:#0a0a1a; color:#e0e0ff; line-height:1.6; overflow-x:hidden; position:relative; }
+
+/* PARTICLE BACKGROUND */
+.particles {
+  position: fixed; width:100%; height:100%;
+  background: radial-gradient(circle at 20% 30%,#4b0082 1px,transparent 1px),
+              radial-gradient(circle at 70% 80%,#ff00ff 1px,transparent 1px),
+              radial-gradient(circle at 50% 50%,#ff80ff 2px,transparent 2px);
+  background-size:100px 100px,150px 150px,200px 200px;
+  background-repeat:repeat;
+  z-index:-1;
+  animation: moveParticles 60s linear infinite;
+}
+
+/* HEADER */
+header { text-align:center; padding:90px 20px; background:rgba(10,0,30,0.8); overflow:hidden; animation:fadeDown 1s ease forwards; }
+.profile-container { display:flex; flex-direction:column; align-items:center; }
+.profile-img { width:170px;height:170px;object-fit:cover;border-radius:50%;border:4px solid #ff00ff;margin-bottom:20px;box-shadow:0 20px 50px rgba(255,0,255,0.6);transition:transform 0.6s ease,box-shadow 0.6s ease; }
+.profile-img:hover { transform:scale(1.15) rotate(4deg); box-shadow:0 40px 80px rgba(255,0,255,0.7); }
+header h1 { font-size:3.2rem; color:#ff00ff; letter-spacing:4px; transition:transform 0.5s ease,color 0.5s ease; }
+header h1:hover { transform:scale(1.12); color:#ff80ff; }
+header p { margin-top:12px; opacity:0.9; }
+
+/* GALLERY */
+.gallery { max-width:1100px; margin:80px auto; padding:0 20px; }
+.gallery h2 { font-size:2rem; border-left:6px solid #ff00ff; padding-left:14px; margin-bottom:25px; }
+.gallery-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; }
+.gallery-item { background:rgba(10,0,30,0.85); border-radius:16px; overflow:hidden; text-align:center; box-shadow:0 10px 30px rgba(255,0,255,0.3); transition:transform 0.5s ease,box-shadow 0.5s ease; }
+.gallery-item:hover { transform:translateY(-12px) scale(1.05); box-shadow:0 25px 50px rgba(255,0,255,0.5); }
+.gallery-item img { width:100%; height:200px; object-fit:cover; display:block; transition:transform 0.5s ease; }
+.gallery-item img:hover { transform:scale(1.08); }
+.gallery-item p { padding:10px; color:#ff80ff; font-weight:bold; }
+
+/* SECTIONS */
+section { max-width:1100px; margin:80px auto; padding:0 20px; opacity:0; transform:translateY(60px); animation:fadeUp 1s ease forwards; animation-delay:0.2s; }
+section:nth-of-type(3) { animation-delay:0.4s; } section:nth-of-type(4) { animation-delay:0.6s; }
+section:nth-of-type(5) { animation-delay:0.8s; } section:nth-of-type(6) { animation-delay:1s; }
+
+h2 { font-size:2rem; margin-bottom:25px; border-left:6px solid #ff00ff; padding-left:14px; transition:color 0.4s ease, border-color 0.4s ease; }
+h2:hover { color:#ff80ff; border-color:#ff80ff; }
+
+/* GRID CARDS */
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:28px; }
+.card { background:rgba(10,0,30,0.85); padding:28px; border-radius:16px; box-shadow:0 15px 35px rgba(255,0,255,0.3); transition:transform 0.6s ease,box-shadow 0.6s ease,background 0.6s ease; }
+.card:hover { transform:translateY(-18px) scale(1.1); box-shadow:0 40px 70px rgba(255,0,255,0.5); background:rgba(25,0,50,0.95); }
+.card h3 { color:#ff00ff; margin-bottom:12px; }
+
+/* LISTS */
+ul { padding-left:22px; } ul li { margin-bottom:10px; transition:transform 0.5s ease,color 0.5s ease; } ul li:hover { transform:translateX(14px); color:#ff80ff; }
+
+/* TABLE */
+table { width:100%; border-collapse:collapse; margin-top:20px; border-radius:14px; overflow:hidden; transition:transform 0.5s ease; }
+table th,table td { padding:14px; text-align:center; border-bottom:1px solid #3a0a5f; transition:background 0.5s ease, transform 0.3s ease; }
+table th { background:rgba(10,0,30,0.95); color:#ff00ff; }
+table tr:hover td { background:rgba(255,0,255,0.12); transform:scale(1.02); }
+
+/* CONTACT TIKTOK LINK */
+.tiktok { color:#ff80ff; font-weight:bold; text-decoration:none; border:2px solid #ff80ff; padding:4px 10px; border-radius:8px; transition:all 0.4s ease; }
+.tiktok:hover { background:#ff80ff; color:#0a0a1a; box-shadow:0 0 15px #ff80ff,0 0 25px #ff00ff; transform:scale(1.1); }
+
+/* FOOTER */
+footer { text-align:center; padding:50px 15px; background:linear-gradient(135deg,#0a0a1a,#4b0082); color:#cfcfff; margin-top:80px; transition:color 0.6s ease, background 1s ease; }
+footer:hover { color:#ff80ff; }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from{opacity:0;transform:translateY(60px);} to{opacity:1;transform:translateY(0);} }
+@keyframes fadeDown { from{opacity:0;transform:translateY(-60px);} to{opacity:1;transform:translateY(0);} }
+@keyframes moveParticles { 0%{ background-position:0 0,0 0,0 0; } 100%{ background-position:1000px 1000px,1500px 1500px,2000px 2000px; } }
+
+/* RESPONSIVE TABLET */
+@media(max-width:768px){ header h1{ font-size:2.8rem; } section{ margin:60px auto; } .card:hover{ transform:translateY(-12px) scale(1.05); } .profile-img{ width:150px;height:150px; } .gallery-item img{ height:180px;} }
+
+/* RESPONSIVE MOBILE */
+@media(max-width:480px){ header{ padding:55px 15px;} header h1{ font-size:2rem;} h2{ font-size:1.5rem;} .card{ padding:22px;} .profile-img{ width:120px;height:120px; } .gallery-item img{ height:140px;} }
